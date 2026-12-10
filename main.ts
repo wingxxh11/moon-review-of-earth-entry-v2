@@ -175,6 +175,17 @@ for (let i = 0; i < 5; i++) {
 if (firstDiff !== 2) throw new Error("first difference must be C3");
 const specificityMargin = 6 - 4;
 if (specificityMargin < 2) throw new Error("clause (c) margin below 2");
+// Cycle 3 (blind re-read vs M2 + guard tightening): re-read
+// shuffled against M2, M1 still wins on consequence (ice ages
+// and steam befall Earth; M2's silence befalls no one), so the
+// text stands. Guards tightened to the measured surface:
+// 134 chars / 135 bytes of text, 136 bytes on disk with the
+// newline — 4 chars of headroom under the 140 gate, and the
+// smaller text wins exact ties against the 120-char incumbent
+// only on rate, never on size, so no size claim is made here.
+if (chars !== 134) throw new Error(`expected 134 chars, got ${chars}`);
+const bytes = Buffer.byteLength(review, "utf8");
+if (bytes !== 135) throw new Error(`expected 135 bytes, got ${bytes}`);
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", review + "\n", "utf8");
